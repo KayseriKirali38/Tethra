@@ -1,0 +1,35 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.binlog
+artifacts/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.kotlin/
+
+# iOS / Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+
+# OS
+Thumbs.db
+.DS_Store
+
+# local tools
+windows/third_party/adb/
+
+# build outputs
+windows/publish/
+windows/installer-out/
+*.jks
+*.keystore

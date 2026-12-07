@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_sharing">Paylaşımı başlat</string>
+    <string name="stop_sharing">Paylaşımı durdur</string>
+    <string name="status_idle">Hazır</string>
+    <string name="status_idle_body">Telefonunuzu USB kablosuyla bilgisayara bağlayın, Windows\'ta Tethra\'yı açın ve Paylaşımı başlat\'a dokunun.</string>
+    <string name="status_waiting">Bilgisayar bekleniyor…</string>
+    <string name="status_waiting_body">Windows\'ta Tethra\'yı açın. Bağlanır bağlanmaz ekranınız orada görünür.</string>
+    <string name="status_streaming">%1$s ile paylaşılıyor</string>
+    <string name="status_failed">Paylaşım durdu</string>
+    <string name="transport_cable">Kablo</string>
+    <string name="transport_bluetooth">Bluetooth</string>
+    <string name="notif_channel">Ekran paylaşımı</string>
+    <string name="notif_title">Ekranınızı paylaşıyorsunuz</string>
+    <string name="notif_text">Ekranınızdaki her şey bilgisayarda görünüyor.</string>
+    <string name="status_pairing">%1$s üzerinde onaylayın</string>
+    <string name="status_pairing_body">Bilgisayarda aynı kodun göründüğünü kontrol edin, ardından bilgisayarda İzin ver\'e tıklayın.</string>
+    <string name="status_declined">Bilgisayar reddetti</string>
+    <string name="status_declined_body">Paylaşım durdu. Yeniden denemek için Paylaşımı başlat\'a dokunun.</string>
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="settings_next_time">Değişiklikler bir sonraki paylaşımda geçerli olur.</string>
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Telefon varsayılanı</string>
+    <string name="settings_quality">Kalite</string>
+    <string name="quality_auto">Otomatik (bağlantıya göre en iyisi)</string>
+    <string name="quality_smooth">Akıcı (daha çok kare, daha düşük çözünürlük)</string>
+    <string name="quality_sharp">Net (tam çözünürlük, daha az kare)</string>
+    <string name="settings_connection">Bağlantı</string>
+    <string name="connection_auto">Otomatik (önce kablo, sonra Bluetooth)</string>
+    <string name="connection_cable">Yalnızca kablo</string>
+    <string name="connection_bluetooth">Yalnızca Bluetooth</string>
+    <string name="settings_paired">Eşleştirilmiş bilgisayarlar</string>
+    <string name="paired_empty">Henüz eşleştirilmiş bilgisayar yok. Bilgisayarda koda izin verdiğinizde buraya eklenir.</string>
+    <string name="last_seen">Son bağlantı: %1$s</string>
+    <string name="forget">Unut</string>
+    <string name="hint_bluetooth_off">Bluetooth kapalı, yalnızca kablo çalışır.</string>
+    <string name="hint_bluetooth_permission">Bluetooth için Yakındaki cihazlar izni gerekir (Ayarlar, Uygulamalar, Tethra). Kablo bu izin olmadan da çalışır.</string>
+</resources>

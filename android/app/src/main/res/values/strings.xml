@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Tethra</string>
+    <string name="start_sharing">Start sharing</string>
+    <string name="stop_sharing">Stop sharing</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_idle_body">Connect your phone to the PC with a USB cable, open Tethra on Windows, then tap Start sharing.</string>
+    <string name="status_waiting">Waiting for the PC…</string>
+    <string name="status_waiting_body">Open Tethra on Windows. Your screen appears there as soon as it connects.</string>
+    <string name="status_streaming">Sharing to %1$s</string>
+    <string name="status_failed">Sharing stopped</string>
+    <string name="transport_cable">Cable</string>
+    <string name="transport_bluetooth">Bluetooth</string>
+    <string name="notif_channel">Screen sharing</string>
+    <string name="notif_title">You are sharing your screen</string>
+    <string name="notif_text">Everything on your screen is visible on the PC.</string>
+    <string name="status_pairing">Confirm on %1$s</string>
+    <string name="status_pairing_body">Check that the PC shows the same code, then click Allow on the PC.</string>
+    <string name="status_declined">The PC declined</string>
+    <string name="status_declined_body">Sharing stopped. Tap Start sharing to try again.</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="settings_next_time">Changes apply the next time you start sharing.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Phone default</string>
+    <string name="settings_quality">Quality</string>
+    <string name="quality_auto">Automatic (best for the connection)</string>
+    <string name="quality_smooth">Smooth (more frames, lower resolution)</string>
+    <string name="quality_sharp">Sharp (full resolution, fewer frames)</string>
+    <string name="settings_connection">Connection</string>
+    <string name="connection_auto">Automatic (cable first, then Bluetooth)</string>
+    <string name="connection_cable">Cable only</string>
+    <string name="connection_bluetooth">Bluetooth only</string>
+    <string name="settings_paired">Paired computers</string>
+    <string name="paired_empty">No paired computers yet. A computer is added when you allow its code on the PC.</string>
+    <string name="last_seen">Last connected %1$s</string>
+    <string name="forget">Forget</string>
+    <string name="hint_bluetooth_off">Bluetooth is off, so only the cable works.</string>
+    <string name="hint_bluetooth_permission">Bluetooth needs the Nearby devices permission (Settings, Apps, Tethra). The cable works without it.</string>
+</resources>

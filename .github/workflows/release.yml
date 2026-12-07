@@ -1,0 +1,109 @@
+# Builds the Windows installer and the Android app when a version tag (v1.2.3) is pushed,
+# and attaches them to a GitHub Release. Can also be run by hand (Actions tab) to test the build.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Version from tag
+        shell: pwsh
+        run: |
+          $v = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
+          "VERSION=$v" | Out-File $env:GITHUB_ENV -Append
+
+      - name: Test protocol
+        run: dotnet test windows/tests/Tethra.Protocol.Tests -c Release
+
+      - name: Publish app
+        run: >
+          dotnet publish windows/src/Tethra.App/Tethra.App.csproj -c Release -r win-x64 -p:Platform=x64
+          -p:Version=${{ env.VERSION }} -o windows/publish
+
+      - name: Bundle adb (Android platform-tools, for the USB cable)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath pt
+          New-Item -ItemType Directory windows/publish/adb | Out-Null
+          Copy-Item pt/platform-tools/adb.exe, pt/platform-tools/AdbWinApi.dll, pt/platform-tools/AdbWinUsbApi.dll, pt/platform-tools/NOTICE.txt windows/publish/adb/
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$env:VERSION" "/DSourceDir=$env:GITHUB_WORKSPACE\windows\publish" windows/installer/Tethra.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: windows/installer-out/Tethra-Setup.exe
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build signed APK
+        env:
+          TETHRA_KEYSTORE_B64: ${{ secrets.TETHRA_KEYSTORE_B64 }}
+          TETHRA_KEYSTORE_PASSWORD: ${{ secrets.TETHRA_KEYSTORE_PASSWORD }}
+          TETHRA_KEY_ALIAS: ${{ secrets.TETHRA_KEY_ALIAS }}
+          TETHRA_KEY_PASSWORD: ${{ secrets.TETHRA_KEY_PASSWORD }}
+          TETHRA_VERSION_CODE: ${{ github.run_number }}
+        working-directory: android
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then export TETHRA_VERSION="${GITHUB_REF_NAME#v}"; fi
+          if [ -n "$TETHRA_KEYSTORE_B64" ]; then
+            echo "$TETHRA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export TETHRA_KEYSTORE="$RUNNER_TEMP/release.jks"
+          fi
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../Tethra.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: Tethra.apk
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Tethra-Setup.exe
+            Tethra.apk
+          body: |
+            **Windows (bilgisayar / PC):** download `Tethra-Setup.exe`, open it. A Tethra icon appears on the desktop.
+            **Android (telefon / phone):** on the phone, download `Tethra.apk`, open it, tap Install.
+
+            Adım adım anlatım / Step-by-step guide: see README below the file list on the main page.

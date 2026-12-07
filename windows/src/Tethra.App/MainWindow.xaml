@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Tethra.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root" KeyboardAcceleratorPlacementMode="Hidden">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="F11" Invoked="OnToggleFullscreen" />
+            <KeyboardAccelerator Key="Escape" Invoked="OnExitFullscreen" />
+            <KeyboardAccelerator Key="L" Modifiers="Control" Invoked="OnToggleStats" />
+        </Grid.KeyboardAccelerators>
+
+        <!-- Video. Black only while streaming so the idle screen keeps the Mica look. -->
+        <Grid x:Name="VideoHost" Background="Black" Visibility="Collapsed">
+            <SwapChainPanel x:Name="VideoPanel" DoubleTapped="OnVideoDoubleTapped" />
+        </Grid>
+
+        <!-- Idle / waiting screen -->
+        <StackPanel x:Name="IdlePanel" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Spacing="12" MaxWidth="420" Padding="24">
+            <FontIcon Glyph="&#xE8EA;" FontSize="56" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            <TextBlock x:Uid="WaitingTitle" Style="{StaticResource SubtitleTextBlockStyle}"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock x:Uid="WaitingBody" Style="{StaticResource BodyTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <ProgressRing IsActive="True" Width="28" Height="28" Margin="0,8,0,0" />
+        </StackPanel>
+
+        <!-- Connection pill (top-left) -->
+        <Border x:Name="StatusPill" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="12" Padding="10,4" CornerRadius="12"
+                Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <FontIcon x:Name="TransportIcon" Glyph="&#xE839;" FontSize="14" />
+                <TextBlock x:Name="StatusText" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- Settings (top-right) -->
+        <Button x:Name="SettingsButton" x:Uid="SettingsButton" HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="12" Padding="8" Click="OnSettingsClick"
+                Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}">
+            <FontIcon Glyph="&#xE713;" FontSize="16" />
+        </Button>
+
+        <!-- Stats overlay (Ctrl+L) -->
+        <Border x:Name="StatsPanel" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="12,60,12,12" Padding="10,6" CornerRadius="8" Background="#B0000000">
+            <TextBlock x:Name="StatsText" FontFamily="Consolas" FontSize="12" Foreground="White" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tethra.App/Tethra.App.csproj" />
+    <Project Path="src/Tethra.Media/Tethra.Media.csproj" />
+    <Project Path="src/Tethra.Protocol/Tethra.Protocol.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tethra.Protocol.Tests/Tethra.Protocol.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Tethra.TestSender/Tethra.TestSender.csproj" />
+  </Folder>
+</Solution>

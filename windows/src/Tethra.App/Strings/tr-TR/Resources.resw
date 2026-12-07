@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Tethra</value></data>
+  <data name="WaitingTitle.Text" xml:space="preserve"><value>Telefonunuz bekleniyor</value></data>
+  <data name="WaitingBody.Text" xml:space="preserve"><value>Telefonunuzu USB kablosu veya Bluetooth ile bağlayın, ardından Tethra uygulamasında Paylaşımı başlat&apos;a dokunun.</value></data>
+  <data name="StatusConnectedCable" xml:space="preserve"><value>Kablo · {0}</value></data>
+  <data name="StatusConnectedBluetooth" xml:space="preserve"><value>Bluetooth · {0}</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Windows varsayılanı</value>
+  </data>
+  <data name="SettingsLanguageRestart" xml:space="preserve">
+    <value>Dili değiştirmek için Tethra'yı yeniden başlatın.</value>
+  </data>
+  <data name="SettingsRestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="SettingsConnection" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="ConnectionAuto" xml:space="preserve">
+    <value>Otomatik (önce kablo, sonra Bluetooth)</value>
+  </data>
+  <data name="ConnectionCable" xml:space="preserve">
+    <value>Yalnızca kablo</value>
+  </data>
+  <data name="ConnectionBluetooth" xml:space="preserve">
+    <value>Yalnızca Bluetooth</value>
+  </data>
+  <data name="SettingsPaired" xml:space="preserve">
+    <value>Eşleştirilmiş telefonlar</value>
+  </data>
+  <data name="SettingsPairedEmpty" xml:space="preserve">
+    <value>Henüz eşleştirilmiş telefon yok. Eşleştirme koduna izin verdiğinizde telefon buraya eklenir.</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Son bağlantı: {0}</value>
+  </data>
+  <data name="Forget" xml:space="preserve">
+    <value>Unut</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PairTitle" xml:space="preserve">
+    <value>{0} ekranını paylaşabilsin mi?</value>
+  </data>
+  <data name="PairBody" xml:space="preserve">
+    <value>Telefonunuzda aynı kodun göründüğünü kontrol edin:</value>
+  </data>
+  <data name="PairAllow" xml:space="preserve">
+    <value>İzin ver</value>
+  </data>
+  <data name="PairDecline" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+</root>
